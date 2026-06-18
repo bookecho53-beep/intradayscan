@@ -1,3 +1,4 @@
+// pages/api/nifty.js
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "s-maxage=30, stale-while-revalidate=60");
   try {
@@ -8,10 +9,10 @@ export default async function handler(req, res) {
     const j = await r.json();
     const meta = j?.chart?.result?.[0]?.meta ?? {};
     res.json({
-      price: +(meta.regularMarketPrice ?? 0).toFixed(2),
-      change: +(((meta.regularMarketPrice - meta.chartPreviousClose) / meta.chartPreviousClose) * 100).toFixed(2),
-      high: +(meta.regularMarketDayHigh ?? 0).toFixed(2),
-      low: +(meta.regularMarketDayLow ?? 0).toFixed(2),
+      price:  +(meta.regularMarketPrice ?? 0).toFixed(2),
+      change: +((( meta.regularMarketPrice - meta.chartPreviousClose) / meta.chartPreviousClose) * 100).toFixed(2),
+      high:   +(meta.regularMarketDayHigh ?? 0).toFixed(2),
+      low:    +(meta.regularMarketDayLow  ?? 0).toFixed(2),
     });
   } catch {
     res.json({ price: 0, change: 0, high: 0, low: 0 });
